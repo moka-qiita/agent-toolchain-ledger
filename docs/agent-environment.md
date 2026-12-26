@@ -107,17 +107,23 @@ shell profile tricks.
    exercising each tool through its link. Exported variables do not
    reliably survive across shells or agents, so the default has to
    hold without them.
-6. **Record it.** One ledger row per tool: chosen series and
-   minimum patch, upstream EOL date and its source (label estimates
-   as estimates), resolved path and exact version, how it was
-   installed — source, and the checksum verified at install time
-   (`sha256:<digest>`, plus signature verification where upstream
-   provides it) — what covers patch updates, when and how it was
-   verified, and what remains open, including accepted missing
-   extensions, matrix members, and intentionally absent tools.
-   Keep the ledger in version control; commit changes with the
-   reason. One ledger per environment: a row that is right for one
-   host or architecture is a false alarm on another.
+6. **Record it.** The ledger JSON is the single source of truth:
+   one entry per tool with `command`, `version_args`, chosen
+   `series` (one or two dotted components, e.g. `24` or `8.4`),
+   `minimum` patch, upstream `eol` date, `path_contains`, or
+   `absent: true` for tools kept off the default `PATH`. Example
+   values are a snapshot at publication; replace with your own
+   environment's decisions. Markdown next to it holds what JSON
+   cannot: why each default was chosen, the EOL source (label
+   estimates as estimates), how it was installed — source, and the
+   checksum verified at install time (`sha256:<digest>`, plus
+   signature verification where upstream provides it) — what covers
+   patch updates, when and how it was verified, and what remains
+   open, including accepted missing extensions and matrix members.
+   A ledger table in Markdown is generated from the JSON, never
+   edited by hand. Keep both in version control; commit changes
+   with the reason. One ledger per environment: an entry that is
+   right for one host or architecture is a false alarm on another.
 7. **Gate every task.** At the start of a task, record the resolved
    path and version of each tool the task will use, the environment
    variables that can silently redirect execution (`JAVA_HOME`,
@@ -160,7 +166,7 @@ Nothing upgrades these installations for you, so the ledger carries
 each default's end-of-life date next to the version. Staged notice
 (180 / 90 / 30 days, then expired) only happens if the operator
 wires it up — a scheduled job, a scanner, or at minimum the
-quarterly review; a date in a Markdown table notifies nobody.
+quarterly review; a date in a ledger notifies nobody.
 Treat an approaching EOL as a trigger to repeat the procedure
 above — not as a surprise. Verify EOL dates against the upstream
 schedule; label estimates as estimates until confirmed.
@@ -201,5 +207,10 @@ one covers each tool.
   absolute path. Real separation needs permissions, credential
   isolation, or a different environment.
 
-A fill-in ledger template lives in
-[`templates/toolchain-ledger.md`](../templates/toolchain-ledger.md).
+Templates live in
+[`templates/ledger.example.json`](../templates/ledger.example.json)
+(the ledger format) and
+[`templates/toolchain-ledger.md`](../templates/toolchain-ledger.md)
+(rules and the start gate). The operating loop is in
+[`docs/workflow.md`](workflow.md); the read-only checker is
+[`scripts/check.py`](../scripts/check.py).

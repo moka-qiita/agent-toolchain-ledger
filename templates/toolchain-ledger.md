@@ -1,18 +1,24 @@
 # Toolchain ledger (template)
 
-One row per tool, one ledger per environment. The ledger is the
-record of *decisions*: which series is the default, why, and how
-that was verified. Keep it in version control and commit changes
-with the reason.
+The ledger JSON is the single source of truth: one entry per tool,
+one ledger per environment, kept in version control and committed
+with the reason. See `ledger.example.json` for the format; example
+values are a snapshot at publication — replace with your own
+environment's decisions.
 
-| Tool | Chosen default | Upstream EOL | Resolved default (plain command) | Installed how / where | Patch updates via | Verified | Open items |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Node.js | (series, minimum patch, reason) | (date, source; mark estimates) | `command -v node` / `node -v` | (source, `sha256:<digest>` verified at install, location) | (announcements / scanner / schedule) | (date, non-interactive shell / subagent) | (old generations) |
-| Go | | | | | | | |
-| Java | | | | | | | |
-| PHP | | | | | | | |
-| Python | (system default — do not replace; pin per project) | | | | | | |
-| (absent tool, e.g. gh) | (intentionally not on default `PATH`) | | `command -v <tool>` must fail | | | | |
+This page holds what JSON cannot: the rules, the reasons for each
+decision, and the paste-ready start gate. A ledger table in Markdown
+is generated (`check.py ledger.json --markdown`) and never edited by
+hand.
+
+Decision reasons (one line per tool):
+
+- Node.js: (why this series)
+- Go:
+- Java:
+- PHP:
+- Python: (system default — do not replace; pin per project)
+- (absent tool, e.g. gh): (why it stays off the default `PATH`)
 
 ## Rules
 
@@ -36,7 +42,8 @@ with the reason.
 - Version matrices stay installed; only the default is decided here.
   Explicit selection must win over the default.
 - Missing extensions/drivers in a new default must be installed,
-  explicitly accepted with the limitation written in the row, or
+  explicitly accepted with the limitation written next to the
+  decision, or
   treated as a blocker to stop.
 - Each default carries its upstream EOL date, with estimates marked
   as estimates. Notice at 180 / 90 / 30 days remaining and after

@@ -1,0 +1,53 @@
+{
+  "tools": [
+    {
+      "name": "Node.js",
+      "command": "node",
+      "version_args": ["-v"],
+      "series": "24",
+      "minimum": "24.24.0",
+      "eol": "2028-04-30",
+      "path_contains": ".local/node"
+    },
+    {
+      "name": "Go",
+      "command": "go",
+      "version_args": ["version"],
+      "series": "1.27",
+      "minimum": "1.27.5",
+      "path_contains": ".local/go"
+    },
+    {
+      "name": "Java",
+      "command": "java",
+      "version_args": ["-version"],
+      "series": "21",
+      "minimum": "21.0.13",
+      "eol": "2029-09-30",
+      "path_contains": ".local/jdk21"
+    },
+    {
+      "name": "PHP",
+      "command": "php",
+      "version_args": ["-v"],
+      "series": "8.4",
+      "minimum": "8.4.23",
+      "eol": "2028-12-31",
+      "path_contains": ".local/php-8.4"
+    },
+    {
+      "name": "Python 3",
+      "command": "python3",
+      "version_args": ["--version"],
+      "series": "3.11",
+      "minimum": "3.11.2",
+      "eol": "2027-10-31",
+      "path_contains": "python3"
+    },
+    {
+      "name": "gh",
+      "command": "gh",
+      "absent": true
+    }
+  ]
+}
